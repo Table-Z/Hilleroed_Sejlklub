@@ -1,0 +1,5 @@
+<Solution>
+  <Project Path="Console_app/Console_app.csproj" />
+  <Project Path="Core_lib/Core_lib.csproj" />
+  <Project Path="Test_Hillerød_Sejlklub/Test_Hillerød_Sejlklub.csproj" />
+</Solution>
