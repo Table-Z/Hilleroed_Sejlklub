@@ -1,0 +1,74 @@
+﻿using Core_lib.ErrorHandler.Trip_Exception;
+using Core_lib.Interfaces;
+using Core_lib.Models;
+using System;
+using System.Collections.Generic;
+using System.Text;
+
+namespace Core_lib.Repo
+{
+    public class TripRepo : ITripsRepo
+    {
+        private static readonly List<Trip> _trips = new();
+        public void Add(Trip trip)
+        {
+            if (trip == null) 
+                throw new TripNotInitializedException();
+            else if (_trips.Contains(trip)) 
+                throw new DuplicateTripException(trip);
+
+            _trips.Add(trip);
+        }
+
+        public List<Trip> GetAll()
+        {
+            return _trips;
+        }
+
+        public Trip GetById(int id)
+        {
+            foreach (Trip trip in _trips) 
+            {
+                if (trip.Id == id)
+                {
+                    return trip;
+                }
+            }
+            throw new TripNotFoundException(id);
+        }
+
+        public void Remove(Trip trip)
+        {
+            if (trip == null) throw new TripNotInitializedException();
+            else if (!_trips.Remove(trip)) throw new TripNotFoundException($"{trip} do not exist");
+            
+        }
+
+        public void RemoveById(int id)
+        {
+            for (int i = 0; i < _trips.Count; i++)
+            {
+                if (_trips[i].Id == id)
+                {
+                    _trips.RemoveAt(i);
+                    return;
+                }
+            }
+            throw new TripNotFoundException(id);
+        }
+
+        public void Update(int id, Trip trip)
+        {
+            if(trip == null) throw new TripNotInitializedException();
+            for (int i = 0; i < _trips.Count; i++)
+            {
+                if (_trips[i].Id == id)
+                {
+                    _trips[i] = trip;
+                    return;
+                }
+            }
+            throw new TripNotFoundException(id);
+        }
+    }
+}

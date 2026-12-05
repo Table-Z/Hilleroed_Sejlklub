@@ -10,19 +10,19 @@ namespace Core_lib.Models
         private int nextid = 0;
         public int Id { get; set; }
 
-        public required BoatType BoatType { get; set; }
+        public required BoatType? BoatType { get; set; }
 
         public string HIN { get; set; }
-
-        public int BuildYear { get; set; }
 
         public required BoatState BoatState { get; set; }
 
         public Boat(int id,BoatType boattype,string Hin, int buildyear,BoatState boatState)
         {
+            nextid = nextid++;
             Id = id;
             HIN = Hin;
-            BuildYear = buildyear;
-          }
+            BoatType?.BuildYear = buildyear;
+            BoatState = boatState;
+        }
     }
 }

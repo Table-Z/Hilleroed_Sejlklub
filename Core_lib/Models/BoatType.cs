@@ -6,7 +6,6 @@ namespace Core_lib.Models
 {
     public class BoatType
     {
-
         public int Id { get; set; }
 
         public string ?Name { get; set; }
