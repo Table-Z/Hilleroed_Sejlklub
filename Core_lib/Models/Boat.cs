@@ -1,27 +1,66 @@
 ﻿using System;
 using System.Collections.Generic;
 using System.Text;
+using System.Text.RegularExpressions;
 using System.Xml.Linq;
-
+using Core_lib.ErrorHandler;
 namespace Core_lib.Models
 {
-    public class Boat
+    public partial class Boat
     {
-        private int nextid = 0;
+        private static int nextid = 0;
         public int Id { get; set; }
 
-        public required BoatType? BoatType { get; set; }
+        public BoatType? BoatType {get; set;}
 
-        public string HIN { get; set; }
-
-        public required BoatState BoatState { get; set; }
-
-        public Boat(int id,BoatType boattype,string Hin, int buildyear,BoatState boatState)
+        public string HIN
         {
+            get => HIN;
+        
+            set
+            {
+                if (string.IsNullOrWhiteSpace(value))
+                    throw new BoatException("HIN må ikke være 0 eller tom");
+
+                if (value.Length > 14)
+
+                    throw new BoatException("HIN nå højst være 14 tegn langt");
+
+                if (value.Length < 14)
+
+                    throw new BoatException("HIN skal mindst være 14 tegn langt");
+
+                HIN = value;
+            }
+
+        }
+        public string Sailnumber
+        {
+            get => Sailnumber;
+            set
+            {
+                if (string.IsNullOrWhiteSpace(value) ||
+                    !Regex.IsMatch(value, @"^[A-Z]{3}[0-9]{4}$"))
+                    throw new BoatException("Sailnumber skal være 3 bukstaver og derefter 4 tal");
+                
+            }
+        }
+
+        public BoatState BoatState {get; set;}
+
+        public Boat(int id,BoatType boattype,string sailnumber,string Hin,BoatState boatState)
+        {
+            if (boattype is null)
+            throw new BoatException("BoatType må ikke være 0 eller tom");
+
+            if (boatState is null)
+                throw new BoatException("BoatState må ikke være 0 eller tom");
+
             nextid = nextid++;
+            BoatType = boattype;
+            Sailnumber = sailnumber;
             Id = id;
             HIN = Hin;
-            BoatType?.BuildYear = buildyear;
             BoatState = boatState;
         }
     }

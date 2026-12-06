@@ -1,4 +1,5 @@
-﻿using System;
+﻿using Core_lib.ErrorHandler;
+using System;
 using System.Collections.Generic;
 using System.Text;
 
@@ -8,7 +9,23 @@ namespace Core_lib.Models
     {
         public int Id { get; set; }
 
-        public string ?Name { get; set; }
+        public string? Name 
+        {
+            get => Name;
+
+            set
+            {
+                if (string.IsNullOrWhiteSpace(value))
+                    throw new BoatException("name må ikke være 0 eller tom");
+
+                if (value.Length > 40)
+
+                    throw new BoatException("Navnet nå højst være 40 tegn langt");
+
+                Name = value;
+            }
+
+        }
 
         public double MaxCleareance { get; set; }
 
