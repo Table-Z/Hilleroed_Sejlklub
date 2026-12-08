@@ -1,10 +1,11 @@
-﻿using System;
+﻿using Core_lib.Interfaces;
+using System;
 using System.Collections.Generic;
 using System.Text;
 
 namespace Core_lib.Models
 {
-    internal class ClubActivity
+    internal class ClubActivity 
     {
         private int NextId = 0;
         public int Id { get; set; }
