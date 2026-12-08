@@ -4,7 +4,7 @@ using System.Text;
 
 namespace Core_lib.Models
 {
-    internal class Event
+    internal class ClubActivity
     {
         private int NextId = 0;
         public int Id { get; set; }
@@ -12,7 +12,7 @@ namespace Core_lib.Models
         public string Description { get; set; }
         public string Title { get; set; }
 
-        public Event(int id, string description, string title)
+        public ClubActivity(int id, string description, string title)
         {
             Id = id;
             Description = description;
