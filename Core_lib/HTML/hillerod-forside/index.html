@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="da">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Hillerød Sejlklub</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=Roboto+Mono:wght@300;400&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="hillerod.css">
+</head>
+<body>
+
+  <div class="frame" aria-hidden="true">
+    <div class="frame__border"></div>
+  </div>
+
+  <header class="frame__logo"><a href="#" aria-label="Hillerød Sejlklub, forside">H</a></header>
+  <div class="frame__wordmark"><span>Hillerød Sejlklub</span></div>
+
+  <aside class="frame__sidebar-left">
+    <div class="frame__counter"><span class="current" id="plateCounter">01</span> / <span id="plateTotal">06</span> — Klubben</div>
+  </aside>
+
+  <nav class="frame__sidebar-right" aria-label="Hovedmenu">
+    <ul class="frame__nav">
+      <li><a href="#lookbook">Klubben</a></li>
+      <li><a href="#flaaden">Flåden</a></li>
+      <li><a href="#nyt">Nyt</a></li>
+      <li><a href="#kontakt">Kontakt</a></li>
+    </ul>
+  </nav>
+
+  <footer class="frame__bottom">
+    <span class="frame__credit">&copy; 2026 Hillerød Sejlklub &middot; skoleprojekt med testdata</span>
+    <ul class="frame__social">
+      <li><a href="https://www.hilleroedsejlklub.dk" target="_blank" rel="noopener">Klubbens hjemmeside</a></li>
+    </ul>
+  </footer>
+
+  <nav class="mobile-nav" aria-label="Mobilmenu">
+    <a href="#lookbook" class="active">Klubben</a>
+    <a href="#flaaden">Flåden</a>
+    <a href="#nyt">Nyt</a>
+    <a href="#kontakt">Kontakt</a>
+  </nav>
+
+  <main class="lookbook" id="lookbook">
+
+    <section class="lookbook__hero">
+      <div class="lookbook__hero-bg"><img src="images/hero.jpg" alt="Tre Laser-joller under sejl" loading="eager"></div>
+      <div class="lookbook__hero-content">
+        <h1 class="lookbook__title">På vandet<em>sammen</em></h1>
+        <p class="lookbook__subtitle">Hillerød Sejlklub — en jolleklub for store og små</p>
+      </div>
+      <div class="lookbook__scroll-cue"><span>Rul</span><div class="lookbook__scroll-line"></div></div>
+    </section>
+
+    <section class="lookbook__plate" data-plate="01">
+      <img class="lookbook__plate-image" src="images/plate-01.jpg" alt="To Optimistjoller sejler forbi en orange bøje" loading="lazy">
+      <div class="lookbook__plate-meta">
+        <div class="lookbook__plate-number">01</div>
+        <h2 class="lookbook__plate-title">Sejlads for alle</h2>
+        <p class="lookbook__plate-caption">Fra de første ture i en Optimistjolle til kapsejlads i Laser.</p>
+      </div>
+    </section>
+
+    <section class="lookbook__plate lookbook__plate--right" data-plate="02">
+      <img class="lookbook__plate-image" src="images/plate-02.jpg" alt="Optimistjoller og en gummibåd på vandet" loading="lazy">
+      <div class="lookbook__plate-meta">
+        <div class="lookbook__plate-number">02</div>
+        <h2 class="lookbook__plate-title">Klubbens flåde</h2>
+        <p class="lookbook__plate-caption">28 joller, som medlemmerne deles om og passer på sammen.</p>
+      </div>
+    </section>
+
+    <section class="lookbook__interstitial" id="about">
+      <div class="lookbook__interstitial-inner">
+        <blockquote>28 joller. Otte typer. Én klub.</blockquote>
+        <cite>Hillerød Sejlklub</cite>
+      </div>
+    </section>
+
+    <section class="lookbook__plate" data-plate="03">
+      <img class="lookbook__plate-image" src="images/plate-03.jpg" alt="Mange joller og en kølbåd på vandet" loading="lazy">
+      <div class="lookbook__plate-meta">
+        <div class="lookbook__plate-number">03</div>
+        <h2 class="lookbook__plate-title">Mange sejl</h2>
+        <p class="lookbook__plate-caption">Når vinden er rigtig, er der sejl overalt på vandet.</p>
+      </div>
+    </section>
+
+    <section class="lookbook__diptych" data-plate="04">
+      <div class="lookbook__diptych-panel">
+        <img src="images/detail-a.jpg" alt="Både ved broen en tidlig morgen" loading="lazy">
+        <span class="lookbook__diptych-label">Havnen — 04a</span>
+      </div>
+      <div class="lookbook__diptych-panel">
+        <img src="images/detail-b.jpg" alt="Medlemmer samlet på broen med flag i masten" loading="lazy">
+        <span class="lookbook__diptych-label">Fællesskabet — 04b</span>
+      </div>
+    </section>
+
+    <section class="lookbook__fleet" id="flaaden" data-plate="05">
+      <div class="lookbook__fleet-inner">
+        <h2 class="lookbook__section-heading">Flåden</h2>
+        <ul class="lookbook__fleet-list">
+          <li><span>Optimistjolle</span><b>8</b></li>
+          <li><span>Laser / ILCA</span><b>7</b></li>
+          <li><span>Sniper</span><b>4</b></li>
+          <li><span>Europa</span><b>3</b></li>
+          <li><span>Tera</span><b>2</b></li>
+          <li><span>Wayfarer</span><b>2</b></li>
+          <li><span>Feva</span><b>1</b></li>
+          <li><span>Zoom</span><b>1</b></li>
+        </ul>
+        <p class="lookbook__fleet-total">I alt 28 joller</p>
+      </div>
+    </section>
+
+    <section class="lookbook__plate lookbook__plate--right" data-plate="06">
+      <img class="lookbook__plate-image" src="images/plate-05.jpg" alt="Solnedgang over vandet med en båd på vej hjem" loading="lazy">
+      <div class="lookbook__plate-meta">
+        <div class="lookbook__plate-number">06</div>
+        <h2 class="lookbook__plate-title">Ud på vandet</h2>
+        <p class="lookbook__plate-caption">Book en båd, skriv hvor du sejler, og meld dig hjemme igen.</p>
+      </div>
+    </section>
+
+    <section class="lookbook__journal" id="nyt">
+      <div class="lookbook__journal-inner">
+        <h2 class="lookbook__journal-heading">Nyt fra klubben</h2>
+        <div class="lookbook__journal-spread">
+          <ul class="lookbook__journal-list">
+            <li class="lookbook__journal-entry is-active" data-journal="0"><div class="lookbook__journal-entry-header"><span class="lookbook__journal-date">Forår</span><h3 class="lookbook__journal-title">Standerhejsning</h3><span class="lookbook__journal-tag">Begivenhed</span></div></li>
+            <li class="lookbook__journal-entry" data-journal="1"><div class="lookbook__journal-entry-header"><span class="lookbook__journal-date">Forår</span><h3 class="lookbook__journal-title">Arbejdsdag</h3><span class="lookbook__journal-tag">Begivenhed</span></div></li>
+            <li class="lookbook__journal-entry" data-journal="2"><div class="lookbook__journal-entry-header"><span class="lookbook__journal-date">Sommer</span><h3 class="lookbook__journal-title">Sommerfrokost</h3><span class="lookbook__journal-tag">Begivenhed</span></div></li>
+            <li class="lookbook__journal-entry" data-journal="3"><div class="lookbook__journal-entry-header"><span class="lookbook__journal-date">Efterår</span><h3 class="lookbook__journal-title">Bro-optagning</h3><span class="lookbook__journal-tag">Begivenhed</span></div></li>
+          </ul>
+          <div class="lookbook__journal-panel">
+            <article class="lookbook__journal-content is-active" data-journal-content="0">
+              <div class="lookbook__journal-content-tag">Begivenhed</div>
+              <h4 class="lookbook__journal-content-title">Standerhejsning</h4>
+              <div class="lookbook__journal-content-body"><p>Sæsonen åbner, når klubbens stander går til tops. Medlemmerne mødes ved havnen, og bådene gøres klar til de første ture.</p></div>
+            </article>
+            <article class="lookbook__journal-content" data-journal-content="1">
+              <div class="lookbook__journal-content-tag">Begivenhed</div>
+              <h4 class="lookbook__journal-content-title">Arbejdsdag</h4>
+              <div class="lookbook__journal-content-body"><p>Vi hjælpes ad med at holde både, bro og klubhus i stand. Mange hænder gør arbejdet let, og det er en god dag at lære bådene at kende.</p></div>
+            </article>
+            <article class="lookbook__journal-content" data-journal-content="2">
+              <div class="lookbook__journal-content-tag">Begivenhed</div>
+              <h4 class="lookbook__journal-content-title">Sommerfrokost</h4>
+              <div class="lookbook__journal-content-body"><p>En fælles frokost for medlemmer og familier midt i sæsonen. Medlemmer tilmelder sig i klubbens system, og der kan være et maksimalt antal pladser.</p></div>
+            </article>
+            <article class="lookbook__journal-content" data-journal-content="3">
+              <div class="lookbook__journal-content-tag">Begivenhed</div>
+              <h4 class="lookbook__journal-content-title">Bro-optagning</h4>
+              <div class="lookbook__journal-content-body"><p>Når sæsonen er slut, tages broen op til vinter. Det er sæsonens sidste fælles opgave ved havnen.</p></div>
+            </article>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="lookbook__close" id="kontakt">
+      <h2 class="lookbook__close-heading">Bliv en del af klubben</h2>
+      <p class="lookbook__close-text">Læs mere om klubben, kalenderen og galleriet på klubbens egen hjemmeside.</p>
+      <a class="lookbook__button" href="https://www.hilleroedsejlklub.dk" target="_blank" rel="noopener"><span>Til klubbens hjemmeside</span></a>
+    </section>
+
+  </main>
+
+  <script src="hillerod.js"></script>
+</body>
+</html>

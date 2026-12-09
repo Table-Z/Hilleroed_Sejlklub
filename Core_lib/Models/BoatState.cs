@@ -1,12 +1,13 @@
-﻿using System;
+﻿using Core_lib.ErrorHandler;
+using System;
 using System.Collections.Generic;
 using System.Text;
-using Core_lib.ErrorHandler;
+using System.Xml.Linq;
 namespace Core_lib.Models
 {
     public partial class BoatState
     {
-        private int nextid = 0;
+        private static int nextid = 0;
 
         public int Id {get; set;}
 
@@ -30,5 +31,11 @@ namespace Core_lib.Models
             this.state = state;
         
         }
+
+        public override string? ToString()
+        {
+            return $" alt om båden status {Id}{Info}\n{state}";
+        }
+
     }
 }

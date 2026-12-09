@@ -59,8 +59,12 @@ namespace Core_lib.Models
             EngineDetails = engine;
         }
 
-    }
+        public override string? ToString()
+        {
+            return $" alt om båd typen {Id}+{Name}+{MaxCleareance}+{Draft}+{Length}+{Wide}+{DryWheight}+{Model}+{BuildYear}+{EngineDetails}";
+        }
 
+    }
 
 }
     #endregion

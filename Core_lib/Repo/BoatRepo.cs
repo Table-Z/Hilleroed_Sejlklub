@@ -6,7 +6,7 @@ using Core_lib.Models;
 
 namespace Core_lib.Repo
 {
-    public class CustomerFile
+    public class BoatRepo
     {
         private readonly List<Boat> Boats = new List<Boat>();
 
@@ -44,9 +44,20 @@ namespace Core_lib.Repo
                 return false;
             }
             return Boats.Remove(boat);
+
+        }
+        public bool Deletev2(string HIN)
+        {
+            foreach (var boat in Boats)
+            {
+                if (boat.HIN == HIN)
+                {
+                    return Boats.Remove(boat);
+                }
+            }
+            return false;
         }
 
-        
         public List<Boat> SearchByHin(string HIN)
         {
             List<Boat> result = new List<Boat>();
@@ -74,7 +85,7 @@ namespace Core_lib.Repo
             Console.WriteLine();
         }
 
-        private Boat? FindExact(int id)
+        public Boat? FindExact(int id)
         {
             foreach (Boat boat in Boats)
             {
@@ -85,6 +96,14 @@ namespace Core_lib.Repo
             }
             return null;
         }
+
+        public List<Boat> SearchByState(State state)
+        {
+            return Boats
+                .Where(b => b.BoatState.state == state)
+                .ToList();
+        }
+
 
         public override string ToString()
         {

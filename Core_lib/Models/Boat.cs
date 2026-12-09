@@ -22,13 +22,10 @@ namespace Core_lib.Models
                 if (string.IsNullOrWhiteSpace(value))
                     throw new BoatException("HIN må ikke være 0 eller tom");
 
-                if (value.Length > 14)
+           
+                if (value.Length != 14)
 
-                    throw new BoatException("HIN nå højst være 14 tegn langt");
-
-                if (value.Length < 14)
-
-                    throw new BoatException("HIN skal mindst være 14 tegn langt");
+                    throw new BoatException("HIN skal være 14 tegn langt");
 
                 HIN = value;
             }
@@ -42,7 +39,8 @@ namespace Core_lib.Models
                 if (string.IsNullOrWhiteSpace(value) ||
                     !Regex.IsMatch(value, @"^[A-Z]{3}[0-9]{4}$"))
                     throw new BoatException("Sailnumber skal være 3 bukstaver og derefter 4 tal");
-                
+
+                Sailnumber = value;
             }
         }
 
@@ -63,5 +61,13 @@ namespace Core_lib.Models
             HIN = Hin;
             BoatState = boatState;
         }
+
+
+
+        public override string? ToString()
+        {
+            return $"de vigtiste info +id {Id}+ HIN{HIN}+sailnumber{Sailnumber}+ boattype{BoatType}+boatstate{BoatState}";
+        }
+
     }
 }

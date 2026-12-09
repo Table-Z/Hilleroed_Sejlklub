@@ -1,0 +1,3 @@
+Læg klubbens billeder i denne mappe med disse filnavne (jpg):
+hero.jpg, plate-01.jpg, plate-02.jpg, plate-03.jpg, detail-a.jpg, detail-b.jpg, plate-05.jpg
+Mangler et billede, vises et blåt farveforløb i stedet.

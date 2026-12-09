@@ -7,7 +7,7 @@ using System.Xml.Linq;
 namespace Core_lib.Repo
 {
     //vi laver vores båd rep også laver vi alle metoderen til at sætte vores både ind i vores Dictionary, samt til at slette dem og søge efter dem.
-    public class Bådrepov2
+    public class BoatRepov2
     {
         private readonly Dictionary<int, Boat> boatz = new Dictionary<int, Boat>();
 
@@ -43,6 +43,19 @@ namespace Core_lib.Repo
             return boatz.Remove(id);
         }
 
+
+        public bool Deletev2(string HIN)
+        {
+            foreach (var kvp in boatz)
+            {
+                if (kvp.Value.HIN == HIN)
+                {
+                    return boatz.Remove(kvp.Key);
+                }
+            }
+            return false;
+        }
+
         // SearchBoats søger efter en båd efter dens id, hvis den ikke findes returnere den null.
         public Boat? SearchBoats(int id)
         {
@@ -62,10 +75,10 @@ namespace Core_lib.Repo
             }
             return null;
         }
-        //vi printer en menu som printer alt vores data ud vi har på bådene som en menu.
+        //vi printer en menu som printer alt vores data ud vi har på bådene.
         public void Printbåde()
         {
-            Console.WriteLine("--- både - menu ---");
+            Console.WriteLine("--- både ---");
             if (boatz.Count == 0)
             {
                 Console.WriteLine("( vi har ingen både)");
@@ -76,10 +89,28 @@ namespace Core_lib.Repo
             }
             Console.WriteLine();
         }
+
+
+
+        // SearchByState søger efter både efter hvad deres state er, så som om de i brug eller ej. den laver en liste af de både som har den state som vi sætter ind i metoden.
+        public List<Boat> SearchByState(State state)
+        {
+            List<Boat> result = new List<Boat>();
+            foreach (Boat boat in boatz.Values)
+            {
+                if (boat.BoatState.state == state)
+                {
+                    result.Add(boat);
+                }
+            }
+            return result;
+        }
         //vi udskriver en string som fortæller hvor mange både vi har i vores klub.
         public override string ToString()
         {
             return $"vi har {boatz.Count} både i vores klub ";
         }
+
+         
     }
 }
