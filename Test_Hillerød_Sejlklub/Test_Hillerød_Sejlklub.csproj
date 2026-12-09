@@ -16,13 +16,6 @@
   </ItemGroup>
 
   <ItemGroup>
-    <Folder Include="Models\" />
-    <Folder Include="Interfaces\" />
-    <Folder Include="ErrorHandler\" />
-    <Folder Include="Repo\" />
-  </ItemGroup>
-
-  <ItemGroup>
     <ProjectReference Include="..\Core_lib\Core_lib.csproj" />
   </ItemGroup>
 

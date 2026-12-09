@@ -1,4 +1,5 @@
-﻿using Core_lib.Interfaces;
+﻿using Core_lib.ErrorHandler.MemberException;
+using Core_lib.Interfaces;
 using Core_lib.Models;
 using System;
 using System.Collections.Generic;
@@ -11,22 +12,26 @@ namespace Core_lib.Repo
     {
         public static List<Member> membersRepo = new List<Member>();
 
-        public static void AddMember(int id, string name, string email, string phone) 
+        public static void AddMember(Member member) 
         {
-            membersRepo.Add(new Member(id, name, email, phone));
+            if (member==null)
+            {
+                throw new MemberNotInitializedException("");
+            }
+            membersRepo.Add(member);
         }
 
         public static Member GetById(int id) 
         {
             foreach (Member member in membersRepo)
-            {
+            {                                
                 if(member.Id == id)
                 {
                     return member;
                 }
             }
 
-            throw new Exception();
+            throw new MemberNotFoundException("Member could not found");
         }
 
         public static List<Member> GetAll() 
@@ -36,28 +41,31 @@ namespace Core_lib.Repo
                 return membersRepo;
             }
 
-            throw new Exception();
+            throw new MembersNotFoundException("");
         }
 
         public static void RemoveById(int id) 
         {
             foreach (Member member in membersRepo)
-            {
+            {               
                 if (member.Id == id)
                 {
                     membersRepo.Remove(member);
                 }
             }
+
+            throw new MemberNotFoundException("");
         }
 
         public static void Remove(Member member) 
         {
-            foreach (Member item in membersRepo)
+            if (membersRepo==null)
             {
-                if (member==member)
-                {
-                    membersRepo.Remove(member);
-                }
+                throw new MemberNotInitializedException("");
+            }
+            else if (!membersRepo.Remove(member))
+            {
+                throw new MemberNotFoundException("Member could not be found");
             }
         }
 
@@ -71,8 +79,21 @@ namespace Core_lib.Repo
                 }                                
             }
 
-            throw new Exception();
+            throw new MemberNotFoundException("Member could not be found and therfore not be updateed, pease check if you have given valid input");
         }
 
+        //public static List<Member> SearchById(int id) 
+        //{
+        //    List<Member> result = new List<Member>();
+        //    foreach (Member member in membersRepo)
+        //    {
+        //        if (member.Id.CompareTo(id.ToString(member))
+        //        {
+        //            result.Add(member);
+        //        }
+        //    }
+
+        //    return result;
+        //}
     }
 }

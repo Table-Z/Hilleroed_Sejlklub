@@ -1,4 +1,4 @@
-﻿using Core_lib.ErrorHandler;
+﻿using Core_lib.ErrorHandler.ClubActivityException;
 using Core_lib.Interfaces;
 using Core_lib.Models;
 using System;
@@ -11,9 +11,13 @@ namespace Core_lib.Repo
     {
         public static List<ClubActivity> clubActivitiesRepo = new List<ClubActivity>();
 
-        public static void AddEvent(int id, string description, string title)
+        public static void AddClubActivity(ClubActivity clubActivity)
         {
-            clubActivitiesRepo.Add(new ClubActivity(id, description, title));
+            if (clubActivity==null)
+            {
+                throw new Exception();
+            }
+            clubActivitiesRepo.Add(clubActivity);
         }
 
         public static ClubActivity GetById(int id)
@@ -52,13 +56,15 @@ namespace Core_lib.Repo
 
         public static void Remove(ClubActivity clubActivity)
         {
-            foreach (ClubActivity item in clubActivitiesRepo)
+            if (clubActivity==null)
             {
-                if (clubActivity == clubActivity)
-                {
-                    clubActivitiesRepo.Remove(clubActivity);
-                }
+                throw new Exception();
             }
+            else if (!clubActivitiesRepo.Remove(clubActivity))
+            {
+                throw new Exception();
+            }
+           
         }
 
         public static bool Update(int id, ClubActivity clubActivity)
