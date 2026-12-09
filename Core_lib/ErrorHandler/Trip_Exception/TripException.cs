@@ -31,7 +31,7 @@ namespace Core_lib.ErrorHandler.Trip_Exception
     public class TripNotFoundException : TripException
     {
         public TripNotFoundException(int id) : base($"Trip with Id {id} was not found.") { }
-        public TripNotFoundException(string message) : base(message) { }
+        public TripNotFoundException(string message= "Trip was not found.") : base(message) { }
     }
 
     public class TripDayInThePast : TripException

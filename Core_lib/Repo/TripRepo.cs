@@ -37,6 +37,64 @@ namespace Core_lib.Repo
             throw new TripNotFoundException(id);
         }
 
+        public List<Trip> GetByday(DateOnly day)
+        {
+            //tænker det kunne være en ting som skal tjekke men tror også man skal kunne får tur på en dag i fortiden
+            if (day < DateOnly.FromDateTime(DateTime.Today)) throw new TripDayInThePast();
+
+            List<Trip> temp = new List<Trip>();
+            foreach (Trip trip in _trips)
+            {
+                if (trip.Day == day)
+                {
+                    temp.Add(trip);
+                }
+            }
+            return temp;
+        }
+        public List<Trip> GetFromDay(DateOnly day)
+        {
+            if (day < DateOnly.FromDateTime(DateTime.Today)) throw new TripDayInThePast();
+
+            List<Trip> temp = new List<Trip>();
+            foreach (Trip trip in _trips)
+            {
+                if (trip.Day >= day)
+                {
+                    temp.Add(trip);
+                }
+            }
+            return temp;
+        }
+        public List<Trip> GetUpToDay(DateOnly day)
+        {
+            if (day < DateOnly.FromDateTime(DateTime.Today)) throw new TripDayInThePast();
+
+            List<Trip> temp = new List<Trip>();
+            foreach (Trip trip in _trips)
+            {
+                //tænker kun det dag som man kan tage tilmelde sig 
+                if (trip.Day <= day && trip.Day < DateOnly.FromDateTime(DateTime.Today))
+                {
+                    temp.Add(trip);
+                }
+            }
+            return temp;
+        }
+
+        public List<Trip> GetFromDayIncludingPast(DateOnly day)
+        {
+            List<Trip> temp = new List<Trip>();
+            foreach (Trip trip in _trips)
+            {
+                if (trip.Day >= day)
+                {
+                    temp.Add(trip);
+                }
+            }
+            return temp;
+        }
+
         public void Remove(Trip trip)
         {
             if (trip == null) throw new TripNotInitializedException();
