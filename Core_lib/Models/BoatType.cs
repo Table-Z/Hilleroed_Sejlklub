@@ -11,7 +11,7 @@ namespace Core_lib.Models
 
         public string? Name 
         {
-            get => Name;
+            get;
 
             set
             {
@@ -22,7 +22,8 @@ namespace Core_lib.Models
 
                     throw new BoatException("Navnet nå højst være 40 tegn langt");
 
-                Name = value;
+                //Name = value;
+                field = value;
             }
 
         }
@@ -61,7 +62,7 @@ namespace Core_lib.Models
 
         public override string? ToString()
         {
-            return $" alt om båd typen {Id}+{Name}+{MaxCleareance}+{Draft}+{Length}+{Wide}+{DryWheight}+{Model}+{BuildYear}+{EngineDetails}";
+            return $" alt om båd typen id {Id} Name {Name}  MaxCleareance {MaxCleareance} Draft {Draft} Length {Length} Wide {Wide} DryWheight {DryWheight} Model {Model} BuildYear {BuildYear} EngineDetails {EngineDetails}";
         }
 
     }

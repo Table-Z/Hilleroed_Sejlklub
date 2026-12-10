@@ -9,15 +9,17 @@ namespace Core_lib.Repo
 {
     public class TripRepo : ITripsRepo
     {
-        private static readonly List<Trip> _trips = new();
-        public void Add(Trip trip)
+        private int _nextId = 1;
+        private readonly List<Trip> _trips = new();
+        public Trip Add(Trip trip)
         {
             if (trip == null) 
                 throw new TripNotInitializedException();
-            else if (_trips.Contains(trip)) 
+            if (_trips.Contains(trip))
                 throw new DuplicateTripException(trip);
-
+            trip.Id = _nextId++;
             _trips.Add(trip);
+            return trip;
         }
 
         public List<Trip> GetAll()
@@ -40,7 +42,8 @@ namespace Core_lib.Repo
         public List<Trip> GetByday(DateOnly day)
         {
             //tænker det kunne være en ting som skal tjekke men tror også man skal kunne får tur på en dag i fortiden
-            if (day < DateOnly.FromDateTime(DateTime.Today)) throw new TripDayInThePast();
+            //if (day < DateOnly.FromDateTime(DateTime.Today)) throw new TripDayInThePast();
+            if (day < new DateOnly(2026, 12, 8)) throw new TripDayInThePast();
 
             List<Trip> temp = new List<Trip>();
             foreach (Trip trip in _trips)
@@ -54,7 +57,8 @@ namespace Core_lib.Repo
         }
         public List<Trip> GetFromDay(DateOnly day)
         {
-            if (day < DateOnly.FromDateTime(DateTime.Today)) throw new TripDayInThePast();
+            //if (day < DateOnly.FromDateTime(DateTime.Today)) throw new TripDayInThePast();
+            if (day < new DateOnly(2026, 12, 8)) throw new TripDayInThePast();
 
             List<Trip> temp = new List<Trip>();
             foreach (Trip trip in _trips)
@@ -68,7 +72,8 @@ namespace Core_lib.Repo
         }
         public List<Trip> GetUpToDay(DateOnly day)
         {
-            if (day < DateOnly.FromDateTime(DateTime.Today)) throw new TripDayInThePast();
+            //if (day < DateOnly.FromDateTime(DateTime.Today)) throw new TripDayInThePast();
+            if (day < new DateOnly(2026, 12, 8)) throw new TripDayInThePast();
 
             List<Trip> temp = new List<Trip>();
             foreach (Trip trip in _trips)
@@ -98,8 +103,8 @@ namespace Core_lib.Repo
         public void Remove(Trip trip)
         {
             if (trip == null) throw new TripNotInitializedException();
-            else if (!_trips.Remove(trip)) throw new TripNotFoundException($"{trip} do not exist");
-            
+            if (!_trips.Remove(trip)) throw new TripNotFoundException($"{trip.Id} do not exist.");
+
         }
 
         public void RemoveById(int id)

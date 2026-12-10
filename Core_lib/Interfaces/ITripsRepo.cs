@@ -7,7 +7,7 @@ namespace Core_lib.Interfaces
 {
     public interface ITripsRepo
     {
-        public void Add(Trip trip);
+        public  Trip Add(Trip trip);
         public Trip GetById(int id);
         public List<Trip> GetAll();
         public List<Trip> GetByday(DateOnly day);

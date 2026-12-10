@@ -13,11 +13,12 @@ namespace Core_lib.Models
 
         public string? Info
         {
-            get => Info;
+            get;
             set
             {
                 if (string.IsNullOrWhiteSpace(value))
                     throw new BoatException("info må ikke være 0 eller tom");
+                field = value;
             }
         }
 
@@ -34,7 +35,7 @@ namespace Core_lib.Models
 
         public override string? ToString()
         {
-            return $" alt om båden status {Id}{Info}\n{state}";
+            return $" alt om bådens status {Id}  {Info}  {state} ";
         }
 
     }
