@@ -3,10 +3,10 @@ using System.Collections.Generic;
 using System.Text;
 using System.Xml.Linq;
 using Core_lib.Models;
-
+using Core_lib.Interfaces;
 namespace Core_lib.Repo
 {
-    public class BoatRepo
+    public class BoatRepo:IBoatRepo
     {
         private readonly List<Boat> Boats = new List<Boat>();
 

@@ -6,15 +6,16 @@ using System.Text;
 namespace Core_lib.Interfaces
 {
     public interface IBoatRepo
-    {
-        void Add(Boat boat);
-        Boat GetById(int id);
-        List<Boat> GetAll();
-        List<Boat> SearchByHin(string hin);
-        List<Boat> SearchByName(string name);
-        List<Boat> SearchByState(State state);
-        void Update(int id, Boat boat);
-        void Remove(Boat boat);
-        void RemoveById(int id);
-    }
+        {
+            void Create(Boat boat);
+            List<Boat> Read();
+            bool Update(int id, string Newhin, int newyear);
+            bool Delete(int id);
+            bool Deletev2(string HIN);
+            List<Boat> SearchByHin(string HIN);
+            void PrintMenu();
+            Boat? FindExact(int id);
+            List<Boat> SearchByState(State state);
+
+        }
 }

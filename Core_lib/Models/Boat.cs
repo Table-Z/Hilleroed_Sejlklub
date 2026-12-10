@@ -57,7 +57,7 @@ namespace Core_lib.Models
             if (boatState is null)
                 throw new BoatException("BoatState må ikke være 0 eller tom");
 
-            nextid = nextid++;
+            nextid++;
             BoatType = boattype;
             Sailnumber = sailnumber;
             Id = id;

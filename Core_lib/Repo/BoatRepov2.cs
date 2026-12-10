@@ -1,13 +1,15 @@
-﻿using Core_lib.Models;
+﻿using Core_lib.Interfaces;
+using Core_lib.Models;
 using System;
 using System.Collections.Generic;
 using System.Text;
+
 using System.Xml.Linq;
 
 namespace Core_lib.Repo
 {
     //vi laver vores båd rep også laver vi alle metoderen til at sætte vores både ind i vores Dictionary, samt til at slette dem og søge efter dem.
-    public class BoatRepov2
+    public class BoatRepov2: IBoatRepov2
     {
         private readonly Dictionary<int, Boat> boatz = new Dictionary<int, Boat>();
 
