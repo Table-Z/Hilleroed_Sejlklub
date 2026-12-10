@@ -11,7 +11,7 @@ namespace Core_lib.Models
 
         public string? Name 
         {
-            get => Name;
+            get;
 
             set
             {
@@ -22,7 +22,8 @@ namespace Core_lib.Models
 
                     throw new BoatException("Navnet nå højst være 40 tegn langt");
 
-                Name = value;
+                //Name = value;
+                field = value;
             }
 
         }

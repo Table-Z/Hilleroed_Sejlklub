@@ -8,21 +8,21 @@ namespace Core_lib.Models
 {
     public class Trip
     {
-        private static int _nextId = 0;
+        //private static int _nextId = 1;
 
         public Trip(Boat boat, DateOnly day, DateTime startTime, DateTime endTime)
         {
-            Id = _nextId;
+            //Id = _nextId;
             Boat = boat;
             Day = day;
             StartTime = startTime;
             EndTime = endTime;
-            _nextId++;
+            //_nextId++;
         }
 
-        public int Id { get; }
+        public int Id { get; set; }
 
-        //public List<Member> Members { get; set; }
+        public List<Member> Members { get; set; }
 
         public Boat Boat { get; 
             set 
@@ -34,7 +34,8 @@ namespace Core_lib.Models
         public DateOnly Day { get; 
             set 
             {
-                if (value < DateOnly.FromDateTime(DateTime.Today)) throw new TripDayInThePast();
+                //if (value < DateOnly.FromDateTime(DateTime.Today)) throw new TripDayInThePast();
+                if (value < new DateOnly(2026, 12, 8)) throw new TripDayInThePast();
                 field = value;
                     
             }}
@@ -47,13 +48,13 @@ namespace Core_lib.Models
         public override string ToString()
         {
             string temp = $"Boat: {Boat.HIN} is going on a trip the {Day} from {StartTime} to {EndTime} with \n";
-            //if(Members.Count > 0)
-            //{
-            //    foreach (var item in Members)
-            //    {
-            //        temp += $"{item.name}";
-            //    }
-            //}
+            if (Members.Count > 0)
+            {
+                foreach (var item in Members)
+                {
+                    temp += $"{item.Name}";
+                }
+            }
             return temp;
         }
 

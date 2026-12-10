@@ -13,27 +13,25 @@ namespace Test_Hillerød_Sejlklub.Repo
     {
         private TripRepo tripRepo;
 
-        //private List<Trip> trips = new();
-
         [TestInitialize]
         public void Befortest()
         {
             tripRepo = new();
             Trip trip1 = new Trip(
                 new Boat(1,
-                    new BoatType(1, "TERA",2.08,2.37,2.87,1.23,39, "Optimistjolle",2018,"no"),"dont know","dont know",
-                        new BoatState(1,"no",State.Available)),
-                new DateOnly(2026,12,10),new DateTime(2026,12,10,8,0,0), new DateTime(2026, 12, 10, 10, 0, 0)
+                    new BoatType(1, "TERA", 2.08, 2.37, 2.87, 1.23, 39.00, "Optimistjolle", 2018, "no"), "AAA1234", "Irealldontknow",
+                        new BoatState(1, "no", State.Available)),
+                new DateOnly(2026, 12, 10), new DateTime(2026, 12, 10, 8, 0, 0), new DateTime(2026, 12, 10, 10, 0, 0)
                 );
             Trip trip2 = new Trip(
                new Boat(1,
-                   new BoatType(1, "TERA", 2.08, 2.37, 2.87, 1.23, 39, "Optimistjolle", 2018, "no"), "dont know", "dont know",
+                   new BoatType(1, "TERA", 2.08, 2.37, 2.87, 1.23, 39.00, "Optimistjolle", 2018, "no"), "AAA1234", "Irealldontknow",
                        new BoatState(1, "no", State.Available)),
                new DateOnly(2026, 12, 11), new DateTime(2026, 12, 10, 15, 0, 0), new DateTime(2026, 12, 10, 17, 0, 0)
                );
             Trip trip3 = new Trip(
                new Boat(2,
-                   new BoatType(2, "FEVA", 2.08, 2.37, 2.87, 1.23, 39, "Optimistjolle", 2012, "no"), "dont know", "dont know",
+                   new BoatType(2, "FEVA", 2.08, 2.37, 2.87, 1.23, 39.00, "Optimistjolle", 2012, "no"), "AAA1234", "Irealldontknow",
                        new BoatState(1, "no", State.Available)),
                new DateOnly(2026, 12, 9), new DateTime(2026, 12, 10, 11, 0, 0), new DateTime(2026, 12, 10, 14, 0, 0)
                );
@@ -41,15 +39,15 @@ namespace Test_Hillerød_Sejlklub.Repo
             tripRepo.Add(trip1);
             tripRepo.Add(trip2);
             tripRepo.Add(trip3);
-        }
+        }   
 
         [TestMethod]
         public void Add_ValidTrip_AddsTrip()
         {
             //Arrange
             Trip trip = new Trip(
-               new Boat(2,
-                   new BoatType(2, "FEVA", 2.08, 2.37, 2.87, 1.23, 39, "Optimistjolle", 2012, "no"), "dont know", "dont know",
+               new Boat(4,
+                   new BoatType(4, "FEVA2", 2.08, 2.37, 2.87, 1.23, 39.00, "Optimistjolle", 2012, "no"), "AAA1234", "Irealldontknow",
                        new BoatState(1, "no", State.Available)),
                new DateOnly(2026, 12, 10), new DateTime(2026, 12, 10, 11, 0, 0), new DateTime(2026, 12, 10, 14, 0, 0)
                );
@@ -77,14 +75,15 @@ namespace Test_Hillerød_Sejlklub.Repo
             //Arrange
             Trip trip = new Trip(
                 new Boat(1,
-                    new BoatType(1, "TERA", 2.08, 2.37, 2.87, 1.23, 39, "Optimistjolle", 2018, "no"), "dont know", "dont know",
+                    new BoatType(1, "TERA", 2.08, 2.37, 2.87, 1.23, 39.00, "Optimistjolle", 2018, "no"), "AAA1234", "Irealldontknow",
                         new BoatState(1, "no", State.Available)),
                 new DateOnly(2026, 12, 10), new DateTime(2026, 12, 10, 8, 0, 0), new DateTime(2026, 12, 10, 10, 0, 0)
                 );
             //Act
+            tripRepo.Add(trip);
             //Assert
             var mes = Assert.ThrowsExactly<DuplicateTripException>(() => tripRepo.Add(trip));
-            Assert.AreEqual($"A trip with Id {trip.Id} already exists", mes.Message);
+            Assert.AreEqual($"A trip with Id {trip.Id} already exists.", mes.Message);
         }
 
         // GetAll
@@ -93,8 +92,10 @@ namespace Test_Hillerød_Sejlklub.Repo
         {
             //Arrange
             //Act
+            var list = tripRepo.GetAll();
             //Assert
-            Assert.IsNotEmpty(tripRepo.GetAll());
+            Assert.IsNotEmpty(list);
+            Assert.HasCount(3, list);
         }
 
         // GetById
@@ -117,7 +118,7 @@ namespace Test_Hillerød_Sejlklub.Repo
 
             //Assert
             var mes = Assert.ThrowsExactly<TripNotFoundException>(() => tripRepo.GetById(4));
-            Assert.AreEqual("Trip was not found.", mes.Message);
+            Assert.AreEqual("Trip with Id 4 was not found.", mes.Message);
         }
 
         // GetByday
@@ -195,7 +196,7 @@ namespace Test_Hillerød_Sejlklub.Repo
             //Arrange
             var day = new DateOnly(2026, 12, 8);
             //Act
-            var days = tripRepo.GetByday(day);
+            var days = tripRepo.GetFromDayIncludingPast(day);
             //Assert
             Assert.IsNotEmpty(days);
         }
@@ -229,14 +230,14 @@ namespace Test_Hillerød_Sejlklub.Repo
             //Arrange
             Trip trip = new Trip(
                new Boat(4,
-                   new BoatType(2, "FEVA", 2.08, 2.37, 2.87, 1.23, 39, "Optimistjolle", 2012, "no"), "dont know", "dont know",
-                       new BoatState(1, "no", State.Available)),
+                   new BoatType(4, "FEVAAAA", 2.08, 2.37, 2.87, 1.23, 39.00, "Optimistjolle", 2012, "no"), "AAA1234", "Irealldontknow",
+                       new BoatState(4, "no", State.Available)),
                new DateOnly(2026, 12, 9), new DateTime(2026, 12, 10, 11, 0, 0), new DateTime(2026, 12, 10, 14, 0, 0)
-               ); ;
+               );
             //Act
             //Assert
             var mes = Assert.ThrowsExactly<TripNotFoundException>(() => tripRepo.Remove(trip));
-            Assert.AreEqual("Trip was not found.", mes.Message);
+            Assert.AreEqual($"{trip.Id} do not exist.", mes.Message);
         }
 
         // RemoveById
@@ -259,7 +260,7 @@ namespace Test_Hillerød_Sejlklub.Repo
 
             //Assert
             var mes = Assert.ThrowsExactly<TripNotFoundException>(() => tripRepo.RemoveById(4));
-            Assert.AreEqual("Trip was not found.", mes.Message);
+            Assert.AreEqual("Trip with Id 4 was not found.", mes.Message);
         }
 
         // Update
@@ -269,14 +270,16 @@ namespace Test_Hillerød_Sejlklub.Repo
             //Arrange
             Trip trip1 = new Trip(
                 new Boat(1,
-                    new BoatType(1, "FEVA", 2.08, 2.37, 2.87, 1.23, 39, "Optimistjolle", 2018, "no"), "dont know", "dont know",
+                    new BoatType(1, "FEVA", 2.08, 2.37, 2.87, 1.23, 39.00, "Optimistjolle", 2018, "no"), "AAA1234", "Irealldontknow",
                         new BoatState(1, "no", State.Available)),
                 new DateOnly(2026, 12, 10), new DateTime(2026, 12, 10, 8, 0, 0), new DateTime(2026, 12, 10, 10, 0, 0)
                 );
             //Act
             tripRepo.Update(1, trip1);
+            var temp = tripRepo.GetAll();
             //Assert
-            Assert.AreSame(trip1, tripRepo.GetById(1));
+            Assert.AreSame(trip1, tripRepo.GetById(trip1.Id));
+            Assert.AreSame(trip1, temp[0]);
         }
 
         [TestMethod]
@@ -296,14 +299,14 @@ namespace Test_Hillerød_Sejlklub.Repo
             //Arrange
             Trip trip1 = new Trip(
                 new Boat(1,
-                    new BoatType(1, "FEVA", 2.08, 2.37, 2.87, 1.23, 39, "Optimistjolle", 2018, "no"), "dont know", "dont know",
+                    new BoatType(1, "FEVA", 2.08, 2.37, 2.87, 1.23, 39.00, "Optimistjolle", 2018, "no"), "AAA1234", "Irealldontknow",
                         new BoatState(1, "no", State.Available)),
                 new DateOnly(2026, 12, 10), new DateTime(2026, 12, 10, 8, 0, 0), new DateTime(2026, 12, 10, 10, 0, 0)
                 );
             //Act
             //Assert
-            var mes = Assert.ThrowsExactly<TripNotInitializedException>(() => tripRepo.Update(4, trip1));
-            Assert.AreEqual("Trip was not found.", mes.Message);
+            var mes = Assert.ThrowsExactly<TripNotFoundException>(() => tripRepo.Update(4, trip1));
+            Assert.AreEqual("Trip with Id 4 was not found.", mes.Message);
         }
     }
 }

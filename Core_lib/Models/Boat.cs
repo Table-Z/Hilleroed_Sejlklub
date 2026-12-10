@@ -15,7 +15,7 @@ namespace Core_lib.Models
 
         public string HIN
         {
-            get => HIN;
+            get;
         
             set
             {
@@ -27,20 +27,22 @@ namespace Core_lib.Models
 
                     throw new BoatException("HIN skal være 14 tegn langt");
 
-                HIN = value;
+                // HIN = value;
+                field = value;
             }
 
         }
         public string Sailnumber
         {
-            get => Sailnumber;
+            get;
             set
             {
                 if (string.IsNullOrWhiteSpace(value) ||
                     !Regex.IsMatch(value, @"^[A-Z]{3}[0-9]{4}$"))
                     throw new BoatException("Sailnumber skal være 3 bukstaver og derefter 4 tal");
 
-                Sailnumber = value;
+                //Sailnumber = value;
+                field = value;
             }
         }
 

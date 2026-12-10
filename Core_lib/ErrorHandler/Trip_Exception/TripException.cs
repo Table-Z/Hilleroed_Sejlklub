@@ -17,6 +17,9 @@ namespace Core_lib.ErrorHandler.Trip_Exception
 
     public class DuplicateTripException : TripException
     {
+
+
+        public DuplicateTripException(string message) : base(message) { }
         //public DuplicateTripException(Trip trip) : base($"A trip with Id {trip.Id} already exists."){ }
         public DuplicateTripException(Trip trip) : base(BuildMessage(trip)) { }
         private static string BuildMessage(Trip trip)
