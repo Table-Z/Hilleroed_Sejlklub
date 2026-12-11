@@ -27,15 +27,17 @@ namespace Core_lib.Repo
         }
 
         // Update: replaces name, description and price on an existing pizza
-        public bool Update(int id, string name, string description, double maxCleareance)
+        public bool Update(int id, string name, string description, double maxClearance)
         {
-            if (boatz.TryGetValue(id, out Boat? boat))
-            {
+            if (!boatz.TryGetValue(id, out Boat? boat))
                 return false;
-            }
-            boat?.BoatType?.Name = name;
-            boat?.BoatState?.Info = description;
-            boat?.BoatType?.MaxCleareance = maxCleareance;
+
+            if (boat.BoatType is null || boat.BoatState is null)
+                return false;
+
+            boat.BoatType.Name = name;
+            boat.BoatType.MaxCleareance = maxClearance;
+            boat.BoatState.Info = description;
             return true;
         }
 

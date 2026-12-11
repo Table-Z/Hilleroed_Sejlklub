@@ -37,7 +37,13 @@ namespace Core_lib.Models
             get;
             set
             {
+
+                if (value is null|| value.Length!=7)
+
+                    throw new BoatException("sailnumber må ikke være tomt/nul samt skal være 7 tegn langt hvor det er 3 bukstaver også 4 tal");
+
                 value = value.ToUpper();
+
                 if (string.IsNullOrWhiteSpace(value) ||
                     !Regex.IsMatch(value, @"^[A-Z]{3}[0-9]{4}$"))
                     throw new BoatException("Sailnumber skal være 3 bukstaver og derefter 4 tal");
