@@ -11,7 +11,7 @@ namespace Core_lib.Models
         private static int nextid = 0;
         public int Id { get; set; }
 
-        public BoatType? BoatType {get; set;}
+        public BoatType BoatType {get; set;}
 
         public string HIN
         {

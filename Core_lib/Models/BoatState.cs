@@ -11,7 +11,7 @@ namespace Core_lib.Models
 
         public int Id {get; set;}
 
-        public string? Info
+        public string Info
         {
             get;
             set
@@ -26,7 +26,7 @@ namespace Core_lib.Models
 
         public BoatState (int id,string info,State state)
         {
-            nextid = nextid++;
+            nextid++;
             Id = id;
             Info= info;
             this.state = state;
