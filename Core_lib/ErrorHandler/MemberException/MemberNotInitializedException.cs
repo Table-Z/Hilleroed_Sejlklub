@@ -4,7 +4,7 @@ using System.Text;
 
 namespace Core_lib.ErrorHandler.MemberException
 {
-    public class MemberNotInitializedException : Exception
+    public class MemberNotInitializedException : MemberException
     {
         public MemberNotInitializedException(string message) : base(message) { }
     }

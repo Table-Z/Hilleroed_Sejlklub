@@ -4,8 +4,9 @@ using System.Text;
 
 namespace Core_lib.ErrorHandler.MemberException
 {
-    public class MemberNotFoundException : Exception
+    public class MemberNotFoundException : MemberException
     {
-        public MemberNotFoundException(string message) : base(message) { }                                    
+        public MemberNotFoundException(int id) : base($"Member with {id} was not found") { }
+        public MemberNotFoundException(string message= "Member was not found") : base(message) { }
     }
 }
