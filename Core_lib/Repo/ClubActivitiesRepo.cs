@@ -14,14 +14,28 @@ namespace Core_lib.Repo
 
         public ClubActivity Add(ClubActivity clubActivity)
         {
-            if (clubActivity==null)
+            if (clubActivity == null)
             {
-                throw new Exception();
+                throw new ClubActivityNotInitializedException();
+            }
+            if (_clubActivities.Contains(clubActivity))
+            {
+                throw new ClubActivityDupelcateException();
             }
             _clubActivities.Add(clubActivity);
             clubActivity.Id = _nextId++;
             return clubActivity;
 
+        }        
+
+        public List<ClubActivity> GetAll()
+        {
+            foreach (ClubActivity clubActivity in _clubActivities)
+            {
+                return _clubActivities;
+            }
+
+            throw new ClubAcitvitiesListEmptyException();
         }
 
         public ClubActivity GetById(int id)
@@ -34,17 +48,33 @@ namespace Core_lib.Repo
                 }
             }
 
-            throw new ClubActivityNotFoundException("Club could not be found");
-        }
-
-        public List<ClubActivity> GetAll()
+            throw new ClubActivityNotFoundException(id);
+        }     
+        
+        public ClubActivity GetByTitle(string title)
         {
             foreach (ClubActivity clubActivity in _clubActivities)
             {
-                return _clubActivities;
+                if (clubActivity.Title == title)
+                {
+                    return clubActivity;
+                }
             }
 
-            throw new Exception();
+            throw new ClubActivityNotFoundException("The activity you are looking for could not be found");
+        }
+
+        public ClubActivity Remove(ClubActivity clubActivity)
+        {
+            if (clubActivity==null)
+            {
+                throw new ClubActivityNotInitializedException();
+            }
+            else if (!_clubActivities.Remove(clubActivity))
+            {
+                throw new ClubActivityNotFoundException($"{clubActivity.Id} was not found and can therfore can not be removed");
+            }
+            return clubActivity;
         }
 
         public void RemoveById(int id)
@@ -58,24 +88,15 @@ namespace Core_lib.Repo
                 }
             }
 
-            throw new Exception();
-        }
-
-        public ClubActivity Remove(ClubActivity clubActivity)
-        {
-            if (clubActivity==null)
-            {
-                throw new Exception();
-            }
-            else if (!_clubActivities.Remove(clubActivity))
-            {
-                throw new Exception();
-            }
-            return clubActivity;
+            throw new ClubActivityNotFoundException(id);
         }
 
         public void Update(int id, ClubActivity clubActivity)
         {
+            if (clubActivity == null)
+            {
+                throw new ClubActivityNotInitializedException(); 
+            }
             for (int i = 0; i < _clubActivities.Count; i++)
             {
                 if (_clubActivities[i].Id == id)
@@ -85,7 +106,7 @@ namespace Core_lib.Repo
                 }
             }
 
-            throw new ClubActivityNotFoundException("Club activity could not be found and therfore not be updateed, pease check if you have given valid input");
+            throw new ClubActivityNotFoundException(id);
         }
 
     }
