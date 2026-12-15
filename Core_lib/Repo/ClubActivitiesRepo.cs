@@ -7,22 +7,26 @@ using System.Text;
 
 namespace Core_lib.Repo
 {
-    internal class ClubActivitiesRepo : IClubActivitiesRepo
+    public class ClubActivitiesRepo : IClubActivitiesRepo
     {
-        public static List<ClubActivity> clubActivitiesRepo = new List<ClubActivity>();
+        private int _nextId = 1;
+        public List<ClubActivity> _clubActivities = new();
 
-        public static void AddClubActivity(ClubActivity clubActivity)
+        public ClubActivity Add(ClubActivity clubActivity)
         {
             if (clubActivity==null)
             {
                 throw new Exception();
             }
-            clubActivitiesRepo.Add(clubActivity);
+            _clubActivities.Add(clubActivity);
+            clubActivity.Id = _nextId++;
+            return clubActivity;
+
         }
 
-        public static ClubActivity GetById(int id)
+        public ClubActivity GetById(int id)
         {
-            foreach (ClubActivity clubActivity in clubActivitiesRepo)
+            foreach (ClubActivity clubActivity in _clubActivities)
             {
                 if (clubActivity.Id == id)
                 {
@@ -33,47 +37,51 @@ namespace Core_lib.Repo
             throw new ClubActivityNotFoundException("Club could not be found");
         }
 
-        public static List<ClubActivity> GetAll()
+        public List<ClubActivity> GetAll()
         {
-            foreach (ClubActivity clubActivity in clubActivitiesRepo)
+            foreach (ClubActivity clubActivity in _clubActivities)
             {
-                return clubActivitiesRepo;
+                return _clubActivities;
             }
 
             throw new Exception();
         }
 
-        public static void RemoveById(int id)
+        public void RemoveById(int id)
         {
-            foreach (ClubActivity clubActivity in clubActivitiesRepo)
+            for (int i = 0; i < _clubActivities.Count; i++)
             {
-                if (clubActivity.Id == id)
+                if (_clubActivities[i].Id == id)
                 {
-                    clubActivitiesRepo.Remove(clubActivity);
+                    _clubActivities.RemoveAt(i);
+                    return;
                 }
             }
+
+            throw new Exception();
         }
 
-        public static void Remove(ClubActivity clubActivity)
+        public ClubActivity Remove(ClubActivity clubActivity)
         {
             if (clubActivity==null)
             {
                 throw new Exception();
             }
-            else if (!clubActivitiesRepo.Remove(clubActivity))
+            else if (!_clubActivities.Remove(clubActivity))
             {
                 throw new Exception();
             }
-           
+            return clubActivity;
         }
 
-        public static bool Update(int id, ClubActivity clubActivity)
+        public void Update(int id, ClubActivity clubActivity)
         {
-            foreach (ClubActivity item in clubActivitiesRepo)
+            for (int i = 0; i < _clubActivities.Count; i++)
             {
-                if (clubActivity.Id == id)
+                if (_clubActivities[i].Id == id)
                 {
-                    Update(id, clubActivity);
+                    _clubActivities[i] = clubActivity;
+                    return;
                 }
             }
 

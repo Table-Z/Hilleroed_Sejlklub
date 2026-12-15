@@ -6,7 +6,7 @@ namespace Core_lib.ErrorHandler.ClubActivityException
 {
     public class ClubActivityNotFoundException : Exception
     {
-        public ClubActivityNotFoundException(string message) : base(message) { }
-        
+        public ClubActivityNotFoundException(int id) : base($"Club activity {id} was not found") { }
+        public ClubActivityNotFoundException(string message) : base(message) { }        
     }
 }

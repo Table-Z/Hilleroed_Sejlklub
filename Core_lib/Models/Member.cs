@@ -5,20 +5,18 @@ using System.Text;
 
 namespace Core_lib.Models
 {
-    public class Member
-    {
-        private int NextId = 0;
+    public class Member 
+    {        
         public int Id { get; set; }
         public string Name { get; set; }
         public string Email { get; set; }
         public string Phone { get; set; }
 
-        public Member(int id, string name, string email, string phone)
-        {
-            Id = id;
+        public Member(string name, string email, string phone)
+        {            
             Name = name;
             Email = email;
-            Phone = phone;
+            Phone = phone;            
         }
 
         public override string? ToString()

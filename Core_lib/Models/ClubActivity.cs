@@ -5,17 +5,15 @@ using System.Text;
 
 namespace Core_lib.Models
 {
-    internal class ClubActivity 
-    {
-        private int NextId = 0;
+    public class ClubActivity 
+    {        
         public int Id { get; set; }
         public List<Member> membersList = new List<Member>();
         public string Description { get; set; }
         public string Title { get; set; }
 
-        public ClubActivity(int id, string description, string title)
-        {
-            Id = id;
+        public ClubActivity(string description, string title)
+        {           
             Description = description;
             Title = title;
         }

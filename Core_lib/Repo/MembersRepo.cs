@@ -3,97 +3,92 @@ using Core_lib.Interfaces;
 using Core_lib.Models;
 using System;
 using System.Collections.Generic;
-using System.ComponentModel;
 using System.Text;
 
 namespace Core_lib.Repo
 {
-    internal class MembersRepo : IMembersRepo
+    public class MembersRepo : IMembersRepo
     {
-        public static List<Member> membersRepo = new List<Member>();
+        private int _nextId = 1;
+        public List<Member> _members = new();
 
-        public static void AddMember(Member member) 
+        public Member Add(Member member) 
         {
             if (member==null)
             {
                 throw new MemberNotInitializedException("");
             }
-            membersRepo.Add(member);
+            _members.Add(member);
+            member.Id = _nextId++;
+            return member;
         }
 
-        public static Member GetById(int id) 
+        public Member GetById(int id) 
         {
-            foreach (Member member in membersRepo)
+            foreach (Member member in _members)
             {                                
-                if(member.Id == id)
+                if (member.Id == id)
                 {
                     return member;
                 }
             }
 
-            throw new MemberNotFoundException("Member could not found");
+            throw new MemberNotFoundException(id);
         }
 
-        public static List<Member> GetAll() 
+        public List<Member> GetAll() 
         {
-            foreach (Member member in membersRepo)
+            foreach (Member member in _members)
             {
-                return membersRepo;
+                return _members;
             }
 
             throw new MembersNotFoundException("");
         }
 
-        public static void RemoveById(int id) 
+        public void RemoveById(int id) 
         {
-            foreach (Member member in membersRepo)
-            {               
-                if (member.Id == id)
+            for (int i = 0; i < _members.Count; i++)
+            {
+                if (_members[i].Id == id)
                 {
-                    membersRepo.Remove(member);
+                    _members.RemoveAt(i);
+                    return;  
                 }
             }
 
-            throw new MemberNotFoundException("");
+            throw new MemberNotFoundException(id);
         }
 
-        public static void Remove(Member member) 
+        public Member Remove(Member member) 
         {
-            if (membersRepo==null)
+            if (_members==null)
             {
                 throw new MemberNotInitializedException("");
             }
-            else if (!membersRepo.Remove(member))
+            else if (!_members.Remove(member))
             {
                 throw new MemberNotFoundException("Member could not be found");
             }
+            return member;
         }
 
-        public static bool Update(int id, Member member) 
+        public void Update(int id, Member member) 
         {
-            foreach (Member item in membersRepo)
+            for (int i = 0; i < _members.Count; i++)
             {
-                if (member.Id == id)
+                if (_members[i].Id == id)
                 {
-                    Update(id, member);
-                }                                
+                    _members[i] = member;
+                    return;
+                }
             }
+            
+                                           
+            
 
-            throw new MemberNotFoundException("Member could not be found and therfore not be updateed, pease check if you have given valid input");
+            throw new MemberNotFoundException(id);
         }
 
-        //public static List<Member> SearchById(int id) 
-        //{
-        //    List<Member> result = new List<Member>();
-        //    foreach (Member member in membersRepo)
-        //    {
-        //        if (member.Id.CompareTo(id.ToString(member))
-        //        {
-        //            result.Add(member);
-        //        }
-        //    }
-
-        //    return result;
-        //}
     }
 }

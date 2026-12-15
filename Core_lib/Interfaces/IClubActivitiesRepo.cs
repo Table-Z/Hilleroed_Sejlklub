@@ -7,11 +7,11 @@ namespace Core_lib.Interfaces
 {
     internal interface IClubActivitiesRepo
     {
-        void Add(ClubActivity clubActivity) { }
-        void GetById(int id) { }
-        void GetAll() { }
-        void RemoveById(int id) { }
-        void Remove(ClubActivity clubActivity) { }
-        void Update(int id, ClubActivity clubActivity) { }
+        abstract ClubActivity Add(ClubActivity clubActivity);
+        abstract ClubActivity GetById(int id);
+        abstract List<ClubActivity> GetAll();
+        void RemoveById(int id);
+        abstract ClubActivity Remove(ClubActivity clubActivity);
+        void Update(int id, ClubActivity clubActivity);
     }
 }
