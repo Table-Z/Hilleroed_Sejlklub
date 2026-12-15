@@ -12,7 +12,7 @@ namespace Core_lib.Models
         public string Description { get; set; }
         public string Title { get; set; }
 
-        public ClubActivity(string description, string title)
+        public ClubActivity(string title, string description)
         {           
             Description = description;
             Title = title;

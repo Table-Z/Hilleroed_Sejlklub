@@ -13,7 +13,7 @@ namespace Core_lib.Repo
     {
         private readonly Dictionary<int, Boat> boatz = new Dictionary<int, Boat>();
 
-        // Create: returns false if the pizza number is already in use
+        // Create: returns false if the boat number is already in use
         public bool Create(Boat boat)
         {
             return boatz.TryAdd(boat.Id, boat);
@@ -26,7 +26,7 @@ namespace Core_lib.Repo
             return boat;
         }
 
-        // Update: replaces name, description and price on an existing pizza
+        // Update: replaces name, description and price on an existing boat
         public bool Update(int id, string name, string description, double maxClearance)
         {
             if (!boatz.TryGetValue(id, out Boat? boat))

@@ -39,7 +39,7 @@ namespace Test_Hillerød_Sejlklub.Repo
             // Assert
             Assert.HasCount(4, membersRepo.GetAll());
         }
-
+                
         // GetById
         [TestMethod]
         public void GetById_IdExist_GetMemberById()
